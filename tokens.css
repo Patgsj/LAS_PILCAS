@@ -22,7 +22,7 @@
   --lote-tramite: oklch(71.5% 0.126 215); --lote-tramite-2: oklch(82% 0.09 225);
   --color-scrim: oklch(8% 0.005 165);
 
-  --font-display: "Prata", Georgia, serif; --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 0; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
-  --tracking-display: -0.005em; --display-weight: 400;
+  --tracking-display: -0.02em; --display-weight: 500;
 }
