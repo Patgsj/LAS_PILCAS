@@ -1,8 +1,11 @@
 RewriteEngine On
 
-# Redirigir HTTP → HTTPS
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Canonicalizar host y protocolo en una sola redirección (HTTPS + sin www).
+# Antes: https://www.laspilcas.cl/ respondía 200 (host duplicado) y
+# http://www.laspilcas.cl/ daba dos saltos. Mismo bloque que arriagadaconsultores.cl.
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://laspilcas.cl/$1 [L,R=301]
 
 # Redirigir URLs con .html a URLs limpias (301)
 RewriteCond %{THE_REQUEST} \s(.+?)\.html[\s?] [NC]
