@@ -413,3 +413,13 @@ html.sin-snap { scroll-snap-type: none !important; }
 
 /* El enlace dentro de un párrafo se distingue también sin color */
 #contacto p a { text-decoration: underline; }
+
+/* Entrada sutil de los textos del hero al cargar, uno tras otro. Solo si la persona no pidió menos movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+    #inicio .hero-g > * { animation: hero-entrada .8s cubic-bezier(.22,.61,.36,1) backwards; }
+    #inicio .hero-g > h1 { animation-delay: .1s; }
+    #inicio .hero-g > .hero-pr { animation-delay: .3s; }
+    #inicio .hero-g > .hero-btns { animation-delay: .45s; }
+    #inicio .hero-g > .hero-li { animation-delay: .6s; }
+}
+@keyframes hero-entrada { from { opacity: 0; transform: translateY(22px); } }
