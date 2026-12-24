@@ -46,7 +46,9 @@
     <link rel="preload" as="image" href="./assets/img/optim/hero-v4-1600.jpg" imagesrcset="./assets/img/optim/hero-v4-640.webp 640w, ./assets/img/optim/hero-v4-1024.webp 1024w, ./assets/img/optim/hero-v4-1600.webp 1600w, ./assets/img/optim/hero-v4-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 
     <link rel="stylesheet" href="./utilities.css">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Urbanist:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./base.css">
     <link rel="stylesheet" href="style.css">
 
     <!-- Analítica y eventos de contacto. Ver tracking.js -->
@@ -366,7 +368,10 @@
             <div class="hero-sombra-nav"></div>
         </div>
 
-        <div class="hero-i"><div class="hero-dos"><div><h1>Las Pilcas <span>Parcelas en venta en San Fabián de Alico</span></h1><p class="hero-pr"><small>Parcelas disponibles desde</small>$45.000.000</p><div class="hero-btns"><a href="#proyecto" class="hero-b1">Ver lotes disponibles</a><button type="button" data-abrir-asistente class="hero-b2">Hablar con el asistente</button></div></div><ul class="hero-li"><li>Lotes en proyecto<b>39</b></li><li>Por lote<b>5.000 m²</b></li><li>Rol SII<b>Propio</b></li><li>Acceso<b>Río Ñuble</b></li></ul></div></div>
+        <div class="hero-g"><h1>Las Pilcas <span>Parcelas en venta en San Fabián de Alico</span></h1>
+            <p class="hero-pr">Desde $45.000.000</p><div class="hero-btns"><a href="#proyecto" class="hero-b1">Ver lotes disponibles</a><button type="button" data-abrir-asistente class="hero-b2">Hablar con el asistente</button></div>
+            <p class="hero-li">39 lotes de 5.000 m² · Rol propio · Acceso al Río Ñuble</p>
+            </div>
 
     </header>
 
@@ -677,7 +682,7 @@
     
             <div class="w-full lg:w-[65%]">
                 <div class="glass-container p-1 border border-white/10 overflow-hidden">
-                    <iframe 
+                    <iframe title="Mapa de ubicación de Las Pilcas en San Fabián de Alico" 
                         class="w-full h-[260px] md:h-[500px] map-dark"
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.538661425297!2d-71.49729992344987!3d-36.59932966561442!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f19.1!3m3!1m2!1s0x966ee7006f6370e5%3A0x3e69a65c3dc93d4b!2sLas%20Pilcas!5e1!3m2!1ses!2scl!4v1773237931571!5m2!1ses!2scl"
                         style="border:0;"
@@ -910,12 +915,12 @@
             </div>
             <div class="flex items-center gap-5">
                 <a target="_blank" href="https://www.instagram.com/arriagada_consultores/" target="_blank" rel="noopener noreferrer"
-                   class="flex items-center gap-2 text-gray-400 hover:text-emerald-400 transition-colors">
+                   class="flex items-center gap-2 text-gray-400 hover:text-emerald-400 transition-colors" aria-label="Instagram de Arriagada Consultores">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style="display:inline-block;width:1.125rem;height:1.125rem;vertical-align:-0.125em"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
                     <span class="hidden md:inline">Instagram</span>
                 </a>
                 <a target="_blank" href="https://www.facebook.com/profile.php?id=61568287919324" target="_blank" rel="noopener noreferrer"
-                   class="flex items-center gap-2 text-gray-400 hover:text-emerald-400 transition-colors">
+                   class="flex items-center gap-2 text-gray-400 hover:text-emerald-400 transition-colors" aria-label="Facebook de Arriagada Consultores">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true" style="display:inline-block;width:1.125rem;height:1.125rem;vertical-align:-0.125em"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
                     <span class="hidden md:inline">Facebook</span>
                 </a>

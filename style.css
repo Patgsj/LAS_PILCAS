@@ -5,8 +5,6 @@
 /* Hallmark · waive 26b · the controls here are links, summaries and form fields with hover, focus and disabled covered, and the lot paths take hover · a pressed state on a page of anchors would add nothing */
 /* Hallmark · waive 38iii · the location line sits inside the h1 on purpose, San Fabián de Alico is the search term the owner wants in the heading, set as a second line at a smaller size in the same colour · the second line is not an accented word */
 /* Hallmark · dropped https://unpkg.com/aos@2.3.4/dist/aos.js, the AOS stylesheet and its init script · AOS hid every section until scripting ran, which the floor forbids, and the page now shows its content by default */
-@import url("./tokens.css");
-@import url("./base.css");
 
 /* ===== Remapa de las utilidades de color de Tailwind a los tokens ===== */
 .text-white { color: var(--color-ink); }
@@ -134,7 +132,7 @@ a.border-emerald-500:hover, #inicio button[data-abrir-asistente]:hover { border-
 #inicio .bg-gradient-to-t { background: linear-gradient(to top, var(--color-scrim), transparent 55%); }
 .hero-sombra-nav { position: absolute; inset: 0 0 auto 0; height: 11rem; background: linear-gradient(to bottom, color-mix(in oklab, var(--color-scrim) 70%, transparent), transparent); pointer-events: none; }
 #inicio{min-height:100vh;min-height:100svh;align-items:stretch}
-#inicio .hero-i{position:relative;z-index:10;width:100%;display:flex;color:#fff}
+#inicio .hero-g{position:relative;z-index:10;width:100%;display:flex;color:#fff}
 #inicio h1,#inicio p,#inicio dl,#inicio dd{margin:0}
 #inicio h1 span{display:block;letter-spacing:normal;word-spacing:normal}
 #inicio h1{letter-spacing:normal}
@@ -142,15 +140,13 @@ a.border-emerald-500:hover, #inicio button[data-abrir-asistente]:hover { border-
 #inicio .hero-b1,#inicio .hero-b2{font:inherit;font-weight:700;font-size:1rem;padding:16px 28px;cursor:pointer;border:2px solid #fff;border-radius:999px;text-decoration:none;transition:background .2s,color .2s}
 #inicio .hero-b1{background:#fff;color:#10201a;text-shadow:none}#inicio .hero-b2{background:transparent;color:#fff}
 #inicio .hero-b1:hover{background:#10b981;border-color:#10b981}#inicio .hero-b2:hover{background:#fff;color:#10201a}
-#inicio .hero-i{box-sizing:border-box;max-width:1600px;margin:0 auto;padding:118px 80px 40px;flex-direction:column;text-shadow:0 2px 14px #000a}
-@media(max-width:767px){#inicio .hero-i{padding:108px 16px 90px}}
-#inicio .hero-i{font-family:Urbanist;justify-content:flex-end;padding-bottom:108px}
-#inicio .hero-dos{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
-#inicio h1{max-width:none;font-size:clamp(3rem,6.4vw,6rem);font-weight:800;line-height:.95}
-#inicio h1 span{font-size:1.3rem;font-weight:400;margin-top:14px}
-#inicio .hero-pr{font-size:2.6rem;font-weight:800;margin:26px 0 22px}#inicio .hero-pr small{display:block;font-size:1rem;font-weight:400}
-#inicio .hero-li{list-style:none;margin:0;padding:0;width:300px}#inicio .hero-li li{display:flex;justify-content:space-between;border-top:1px solid #fff8;padding:14px 0;font-size:1.05rem}#inicio .hero-li b{font-weight:800}
-@media(max-width:767px){#inicio .hero-i{padding-bottom:90px}#inicio .hero-li{display:none}#inicio .hero-dos{display:block}}
+#inicio .hero-g{box-sizing:border-box;max-width:1600px;margin:0 auto;padding:118px 80px 40px;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px;font-family:Sora;text-shadow:0 2px 14px #000a}
+#inicio h1{max-width:none;font-size:clamp(3rem,7.5vw,7rem);font-weight:800;line-height:1;letter-spacing:-.03em}
+#inicio h1 span{font-size:clamp(1rem,1.5vw,1.35rem);font-weight:400;margin-top:18px}
+#inicio .hero-pr{border:1px solid #fffa;border-radius:999px;padding:12px 28px;background:#0006;font-size:1.3rem;font-weight:600}
+#inicio .hero-btns{justify-content:center}
+#inicio .hero-li{font-size:.95rem}
+@media(max-width:767px){#inicio .hero-g{padding:108px 16px 90px}}
 
 /* ===== Proyecto: tres razones como índice + el plano ===== */
 #proyecto > div { gap: var(--gap-columns); align-items: flex-start; }
@@ -414,3 +410,6 @@ html.sin-snap { scroll-snap-type: none !important; }
 
 /* Enlace de la sección activa (script.js le pone text-emerald-500): sin esto la regla de color del menú lo tapaba. */
 #main-nav a.nav-link.text-emerald-500 { color: var(--color-accent-2); border-bottom-color: var(--color-accent); }
+
+/* El enlace dentro de un párrafo se distingue también sin color */
+#contacto p a { text-decoration: underline; }
