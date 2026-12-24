@@ -395,7 +395,9 @@ function showTooltip(e, id, estadoText, precioHTML, accionHTML, encabezadoHTML) 
 // Valores confirmados por el dueño el 04-09-2026: las parcelas disponibles valen
 // $45.000.000, salvo las parcelas 5 a 10, que valen $55.000.000. Las que no están
 // disponibles no llevan precio porque no están a la venta.
-const PARCELAS_55_MILLONES = [5, 6, 7, 8, 9, 10];
+// El 24-12-2026 se indicó que por el momento todas valen $45.000.000. Para volver a
+// cobrar distinto las parcelas 5 a 10, anotar sus números en esta lista.
+const PARCELAS_55_MILLONES = [];
 const formatoCLP = new Intl.NumberFormat('es-CL', {
     style: 'currency',
     currency: 'CLP',
