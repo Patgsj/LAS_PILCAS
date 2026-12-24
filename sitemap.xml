@@ -3,11 +3,11 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://laspilcas.cl/</loc>
-    <lastmod>2026-09-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://laspilcas.cl/assets/img/optim/hero-1920.jpg</image:loc>
+      <image:loc>https://laspilcas.cl/assets/img/optim/hero-v4-1920.jpg</image:loc>
       <image:title>Parcelas Las Pilcas — precordillera de Ñuble, San Fabián de Alico</image:title>
       <image:geo_location>San Fabián de Alico, Región de Ñuble, Chile</image:geo_location>
     </image:image>
