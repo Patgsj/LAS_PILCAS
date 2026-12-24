@@ -500,6 +500,22 @@
         </div>
 
         <div class="gallery-grid grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
+            <!-- Video 2: recorrido y mapa 3D (archivo propio) -->
+            <button type="button" class="gallery-item gi-4 group relative overflow-hidden aspect-[4/3] bg-black/40 border border-emerald-500/40"
+                data-type="local-video"
+                data-src="./assets/video/mapa-las-pilcas-v1-1080.mp4"
+                data-src-movil="./assets/video/mapa-las-pilcas-v1-720.mp4"
+                data-poster="./assets/img/optim/video-mapa-v1-1280.jpg"
+                data-caption="Recorrido por Las Pilcas y cómo llegar desde San Fabián, San Carlos y Chillán.">
+                <img src="./assets/img/optim/video-mapa-v1-700.jpg" alt="Video del mapa 3D con la ruta a las parcelas Las Pilcas desde San Fabián de Alico, San Carlos y Chillán" loading="lazy" decoding="async" class="w-full h-full object-cover transition-colors duration-700 ease-out group-hover:opacity-100 opacity-80">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-12 h-12 rounded-full border border-white/70 flex items-center justify-center bg-black/40 group-hover:bg-emerald-500/20 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" class="text-white ml-0.5" style="display:inline-block;width:0.75rem;height:0.75rem;vertical-align:-0.125em"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg>
+                    </div>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 text-emerald-400 text-center">Recorrido y cómo llegar</div>
+            </button>
+
             <!-- Imagen 1 -->
             <button type="button" class="gallery-item gi-1 group relative overflow-hidden aspect-[4/3] bg-black/40 border border-white/10"
                 data-type="image"
@@ -643,6 +659,7 @@
             <div class="aspect-video bg-black/60 flex items-center justify-center mb-4 overflow-hidden">
                 <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Imagen ampliada: parcelas Las Pilcas, Río Ñuble y precordillera de Ñuble" class="max-h-full max-w-full object-contain hidden">
                 <iframe id="lightbox-video" src="" title="Video: entorno Las Pilcas, San Fabián de Alico y Región de Ñuble" class="w-full h-full hidden" frameborder="0" allowfullscreen></iframe>
+                <video id="lightbox-local" class="w-full h-full hidden" controls playsinline preload="none"></video>
             </div>
             <p id="lightbox-caption" class="text-xs md:text-sm text-gray-300 text-center"></p>
         </div>

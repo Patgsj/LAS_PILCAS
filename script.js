@@ -14,6 +14,7 @@ const galleryPrev = document.getElementById('gallery-prev');
 const galleryNext = document.getElementById('gallery-next');
 const lightboxImage = document.getElementById('lightbox-image');
 const lightboxVideo = document.getElementById('lightbox-video');
+const lightboxLocal = document.getElementById('lightbox-local');
 const lightboxCaption = document.getElementById('lightbox-caption');
 let currentGalleryIndex = 0;
 const contactForm = document.getElementById('contact-form');
@@ -90,7 +91,23 @@ function renderGalleryItem(index, imageSrc) {
     const src = imageSrc || item.getAttribute('data-src');
     const caption = item.getAttribute('data-caption') || '';
 
-    if (type === 'video') {
+    if (type !== 'local-video') stopLocalVideo();
+
+    if (type === 'local-video') {
+        lightboxImage.classList.add('hidden');
+        if (lightboxVideo) {
+            lightboxVideo.classList.add('hidden');
+            lightboxVideo.src = '';
+        }
+        if (lightboxLocal) {
+            const movil = window.matchMedia('(max-width: 767px)').matches;
+            lightboxLocal.poster = item.getAttribute('data-poster') || '';
+            lightboxLocal.src = movil ? item.getAttribute('data-src-movil') : src;
+            lightboxLocal.classList.remove('hidden');
+            // si el navegador no deja reproducir solo, quedan los controles
+            lightboxLocal.play().catch(() => {});
+        }
+    } else if (type === 'video') {
         lightboxImage.classList.add('hidden');
         if (lightboxVideo) {
             lightboxVideo.classList.remove('hidden');
@@ -110,6 +127,14 @@ function renderGalleryItem(index, imageSrc) {
     if (lightboxCaption) {
         lightboxCaption.textContent = caption;
     }
+}
+
+function stopLocalVideo() {
+    if (!lightboxLocal || !lightboxLocal.getAttribute('src')) return;
+    lightboxLocal.pause();
+    lightboxLocal.removeAttribute('src');
+    lightboxLocal.load();
+    lightboxLocal.classList.add('hidden');
 }
 
 // Las fotos del lightbox pesan (1400 px) y no vienen precargadas. Si se cambia el `src`
@@ -140,7 +165,7 @@ function preloadGalleryImage(src) {
 
 function galleryItemReady(index) {
     const item = galleryItems[index];
-    if (!item || item.getAttribute('data-type') === 'video') return Promise.resolve();
+    if (!item || item.getAttribute('data-type') !== 'image') return Promise.resolve();
     return preloadGalleryImage(item.getAttribute('data-src'));
 }
 
@@ -153,7 +178,7 @@ function preloadGalleryNeighbours(index) {
 // en negro. Mientras baja se muestra la miniatura de la grilla, que ya está cargada,
 // y se cambia por la grande cuando está lista.
 function galleryThumbSrc(item) {
-    if (item.getAttribute('data-type') === 'video') return '';
+    if (item.getAttribute('data-type') !== 'image') return '';
     if (galleryLoaded.has(item.getAttribute('data-src'))) return '';
     const thumb = item.querySelector('img');
     return thumb && thumb.complete && thumb.naturalWidth ? (thumb.currentSrc || thumb.src) : '';
@@ -165,6 +190,7 @@ function showGalleryItem(index, token) {
     const reveal = () => requestAnimationFrame(() => {
         lightboxImage.classList.remove('lightbox-fading');
         if (lightboxVideo) lightboxVideo.classList.remove('lightbox-fading');
+        if (lightboxLocal) lightboxLocal.classList.remove('lightbox-fading');
     });
     const thumb = galleryThumbSrc(item);
     if (thumb) {
@@ -191,6 +217,7 @@ function openGalleryItem(index) {
     // que se pidió está lista.
     lightboxImage.classList.add('lightbox-fading');
     if (lightboxVideo) lightboxVideo.classList.remove('lightbox-fading');
+    if (lightboxLocal) lightboxLocal.classList.remove('lightbox-fading');
     showGalleryItem(index, token);
 
     galleryLightbox.classList.remove('hidden');
@@ -220,6 +247,7 @@ function transitionToGalleryItem(index) {
 
     lightboxImage.classList.add('lightbox-fading');
     if (lightboxVideo) lightboxVideo.classList.add('lightbox-fading');
+    if (lightboxLocal) lightboxLocal.classList.add('lightbox-fading');
 
     if (galleryTransitionTimeout) clearTimeout(galleryTransitionTimeout);
     // debe coincidir con la duración del transition en CSS (0.28s), si no la foto anterior alcanza a reaparecer a medio fundido
@@ -242,6 +270,7 @@ function closeGallery() {
         galleryTransitionTimeout = null;
     }
     galleryLightbox.classList.remove('lightbox-visible');
+    if (lightboxLocal) lightboxLocal.pause();
     document.body.style.overflow = '';
 
     setTimeout(() => {
@@ -250,6 +279,7 @@ function closeGallery() {
         if (lightboxVideo) {
             lightboxVideo.src = '';
         }
+        stopLocalVideo();
     }, 300);
 }
 
