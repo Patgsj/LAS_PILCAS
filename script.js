@@ -101,7 +101,9 @@ function renderGalleryItem(index, imageSrc) {
         }
         if (lightboxLocal) {
             const movil = window.matchMedia('(max-width: 767px)').matches;
-            lightboxLocal.poster = item.getAttribute('data-poster') || '';
+            // La miniatura de la grilla ya está cargada: se ve algo al instante mientras baja el video.
+            const miniatura = item.querySelector('img');
+            lightboxLocal.poster = (miniatura && miniatura.currentSrc) || item.getAttribute('data-poster') || '';
             lightboxLocal.src = movil ? item.getAttribute('data-src-movil') : src;
             lightboxLocal.classList.remove('hidden');
             // si el navegador no deja reproducir solo, quedan los controles
