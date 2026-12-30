@@ -1,3 +1,5 @@
+ErrorDocument 404 /404.html
+
 RewriteEngine On
 
 # Canonicalizar host y protocolo en una sola redirección (HTTPS + sin www).
@@ -6,6 +8,10 @@ RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^(.*)$ https://laspilcas.cl/$1 [L,R=301]
+
+# La portada tiene una sola dirección: /index y /index.html van a /.
+RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
+RewriteRule ^ https://laspilcas.cl/ [R=301,L]
 
 # Redirigir URLs con .html a URLs limpias (301)
 RewriteCond %{THE_REQUEST} \s(.+?)\.html[\s?] [NC]

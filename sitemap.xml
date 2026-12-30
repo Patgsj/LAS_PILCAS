@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://laspilcas.cl/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -30,6 +30,18 @@
     <image:image>
       <image:loc>https://laspilcas.cl/assets/img/optim/g7-1400.jpg</image:loc>
       <image:title>Pozón natural del Río Ñuble junto a parcelas Las Pilcas</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://laspilcas.cl/assets/img/optim/g4-1400.jpg</image:loc>
+      <image:title>Vista panorámica del Lote 5 de Las Pilcas desde arriba</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://laspilcas.cl/assets/img/optim/g6-1400.jpg</image:loc>
+      <image:title>Parcelas Las Pilcas en su primera etapa, con banderines que marcan los lotes</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://laspilcas.cl/assets/img/optim/g9-1400.jpg</image:loc>
+      <image:title>Construcción de empalmes eléctricos para la red soterrada en Las Pilcas</image:title>
     </image:image>
   </url>
 </urlset>
