@@ -260,12 +260,6 @@ a.border-emerald-500:hover, #inicio button[data-abrir-asistente]:hover { border-
 .gallery-item:hover img { opacity: 0.88; }
 .gallery-item > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(to top, color-mix(in oklab, var(--color-scrim) 72%, transparent), transparent); color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; text-align: left; padding: var(--space-lg) var(--space-md) var(--space-sm); }
 .gi-1 { animation-delay: 0s; } .gi-2 { animation-delay: 0.07s; } .gi-3 { animation-delay: 0.14s; } .gi-4 { animation-delay: 0.21s; } .gi-5 { animation-delay: 0.28s; }
-/* 11 piezas: el recorrido ocupa dos columnas para que las filas cierren en 2, 4 y 6 columnas */
-.gallery-grid > .gallery-item:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
-@media (min-width: 48rem) {
-    .gallery-grid > .gallery-item:first-child { aspect-ratio: auto; }
-    .gallery-grid > .gallery-item:first-child img { position: absolute; inset: 0; object-position: 50% 0; }
-}
 @keyframes galleryFadeIn { from { opacity: 0; } to { opacity: 1; } }
 .section-reveal { animation: galleryFadeIn 0.8s var(--ease-out) 0.2s both; }
 #galeria > div:first-child { text-align: left; margin-bottom: var(--space-xl); }
